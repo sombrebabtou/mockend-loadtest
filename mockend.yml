@@ -1,0 +1,27 @@
+# Config Mockend a deposer a la RACINE de ton depot GitHub (meme niveau que le README),
+# apres avoir installe l'app Mockend : https://github.com/marketplace/mockend
+#
+# L'API devient : https://mockend.com/api/<owner>/<repo>/posts
+#
+# Volumes releves a la hausse par rapport a la demo (10 posts / 25 comments) :
+# un test de charge a besoin de pagination et de filtres qui renvoient du volume.
+# Seuls des generateurs verifies en direct sur mockend/demo sont utilises ici.
+models:
+  Post:
+    hasMany: [Comment]
+    fake:
+      _count: 200
+      cover: { imageURL: [1920, 1080] }
+      title: { loremWords: [5, 20] }
+      body: { loremParagraphs: [10, 100] }
+      category: { loremWords: [1, 1] }
+      isDraft: { bool: 20 }
+      views: { int: [0, 1000] }
+      createdAt: { dateTime: [2010-01-01T00:00:00Z, 2020-12-31T23:59:59Z] }
+  Comment:
+    belongsTo: [Post]
+    fake:
+      _count: 1000
+      email: email
+      body: { loremParagraphs: [10, 100] }
+      createdAt: { dateTime: [2010-01-01T00:00:00Z, 2020-12-31T23:59:59Z] }
